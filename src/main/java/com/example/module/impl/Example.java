@@ -78,7 +78,7 @@ public class Example extends Module {
     public void onRender2D(Render2DEvent event) {
         // translates and scales the content
         this.dragSetting.renderScaled(event.getGfx(),
-                () -> NVGUtils.drawText("hello", 0, 0, 25f, Colour.WHITE, NVGUtils.JOSEFIN),
+                () -> NVGUtils.drawText("hello", 0, 0, 25f, Colour.WHITE, NVGUtils.getFont(NVGUtils.JOSEFIN)),
                 60, // idk what the real dims should be
                 30
         );
