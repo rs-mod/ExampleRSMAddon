@@ -1,6 +1,5 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
-	id 'maven-publish'
 }
 
 version = "${project.mod_version}+${project.minecraft_version}"
@@ -17,6 +16,9 @@ repositories {
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
+	maven {
+		url = "https://repo.hypixel.net/repository/Hypixel"
+	}
 }
 
 dependencies {
@@ -32,8 +34,38 @@ dependencies {
 
     compileOnly"com.ricedotwho:rsm:${project.rsm_version}"
 
+	implementation("net.hypixel:mod-api:${project.hypixel_mod_api_version}")
+
     annotationProcessor "org.projectlombok:lombok:1.18.38"
     compileOnly "org.projectlombok:lombok:1.18.38"
+
+	//needed for some extension functions to work
+	compileOnly "com.google.code.findbugs:jsr305:3.0.2"
+	compileOnly "com.google.errorprone:error_prone_annotations:2.18.0"
+
+	annotationProcessor "systems.manifold:manifold:${project.manifold_version}"
+	testAnnotationProcessor "systems.manifold:manifold:${project.manifold_version}"
+	implementation "systems.manifold:manifold-rt:${project.manifold_version}"
+
+	implementation "systems.manifold:manifold-ext-rt:${project.manifold_version}"
+	annotationProcessor "systems.manifold:manifold-ext:${project.manifold_version}"
+
+	annotationProcessor "systems.manifold:manifold-strings:${project.manifold_version}"
+
+	annotationProcessor "systems.manifold:manifold-exceptions:${project.manifold_version}"
+	testAnnotationProcessor "systems.manifold:manifold-exceptions:${project.manifold_version}"
+
+	implementation "systems.manifold:manifold-collections:${project.manifold_version}"
+
+	annotationProcessor "systems.manifold:manifold-properties:${project.manifold_version}"
+
+	implementation "systems.manifold:manifold-props-rt:${project.manifold_version}"
+	annotationProcessor "systems.manifold:manifold-props:${project.manifold_version}"
+	testAnnotationProcessor "systems.manifold:manifold-props:${project.manifold_version}"
+
+	implementation "systems.manifold:manifold-params-rt:${project.manifold_version}"
+	annotationProcessor "systems.manifold:manifold-params:${project.manifold_version}"
+	testAnnotationProcessor "systems.manifold:manifold-params:${project.manifold_version}"
 }
 
 processResources {

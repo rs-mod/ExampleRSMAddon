@@ -1,12 +1,10 @@
 package com.example;
 
 import com.example.command.impl.ExampleCommand;
-import com.example.component.impl.ExampleComponent;
+import com.example.manager.impl.ExampleManager;
 import com.example.module.impl.Example;
 import com.ricedotwho.rsm.addon.Addon;
 import com.ricedotwho.rsm.command.Command;
-import com.ricedotwho.rsm.component.api.ModComponent;
-import com.ricedotwho.rsm.module.Module;
 import com.ricedotwho.rsm.utils.ChatUtils;
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
@@ -32,13 +30,13 @@ public class ExampleAddon implements Addon {
     }
 
     @Override
-    public List<Class<? extends Module>> getModules() {
+    public List<Class<?>> getModules() {
         return List.of(Example.class);
     }
 
     @Override
-    public List<Class<? extends ModComponent>> getComponents() {
-        return List.of(ExampleComponent.class);
+    public List<Class<?>> getRegisteredClasses() {
+        return List.of(ExampleManager.class);
     }
 
     @Override
