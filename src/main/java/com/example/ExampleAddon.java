@@ -1,7 +1,7 @@
 package com.example;
 
 import com.example.command.impl.ExampleCommand;
-import com.example.manager.impl.ExampleManager;
+import com.example.manager.impl.ExampleRegisteredClass;
 import com.example.module.impl.Example;
 import com.ricedotwho.rsm.addon.Addon;
 import com.ricedotwho.rsm.command.Command;
@@ -16,8 +16,7 @@ public class ExampleAddon implements Addon {
     @Getter
     private static final Logger logger = LogManager.getLogger("exampleaddon");
 
-    // If you do not need mixins, delete the fabric.mod.json, and mixins.json files.
-    // If you wish to use mixins, you may delete the addon.json file.
+    // If using mixins see the mixins branch
 
     @Override
     public void onInitialize() {
@@ -36,7 +35,7 @@ public class ExampleAddon implements Addon {
 
     @Override
     public List<Class<?>> getRegisteredClasses() {
-        return List.of(ExampleManager.class);
+        return List.of(ExampleRegisteredClass.class);
     }
 
     @Override

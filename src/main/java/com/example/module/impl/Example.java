@@ -1,32 +1,31 @@
 package com.example.module.impl;
 
-import com.ricedotwho.rsm.event.api.SubscribeEvent;
-import com.ricedotwho.rsm.event.impl.render.Render2DEvent;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.ricedotwho.rsm.module.api.Category;
 import com.ricedotwho.rsm.module.api.Module;
 import com.ricedotwho.rsm.module.api.ModuleInfo;
 import com.ricedotwho.rsm.module.api.settings.group.DefaultGroupSetting;
 import com.ricedotwho.rsm.module.api.settings.impl.*;
-import com.ricedotwho.rsm.render.render2d.NVGUtils;
 import com.ricedotwho.rsm.type.Color;
 import com.ricedotwho.rsm.type.Keybind;
 import com.ricedotwho.rsm.utils.ChatUtils;
 import lombok.Getter;
 import net.minecraft.ChatFormatting;
-import org.joml.Vector2d;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import org.jetbrains.annotations.NotNull;
+import org.joml.Vector2f;
 
 import java.util.Arrays;
 
 @Getter
-@ModuleInfo(aliases = "ExampleModule", id = "example-module", category = Category.RENDER, hasKeybind = true, defaultKey = GLFW.GLFW_KEY_BACKSPACE)
+@ModuleInfo(aliases = "ExampleModule", id = "example-module", category = Category.RENDER, hasKeybind = true, defaultKey = InputConstants.KEY_BACKSPACE)
 public class Example extends Module {
     private final BooleanSetting booleanSetting = new BooleanSetting("Boolean", true);
     private final ButtonSetting buttonSetting = new ButtonSetting("Button", "A Button", () -> {
         ChatUtils.chat("woah that button did something");
     });
     private final ColorSetting colourSetting = new ColorSetting("Colour", Color.WHITE);
-    private final KeybindSetting keybindSetting = new KeybindSetting("Keybind", new Keybind(GLFW.GLFW_KEY_6, false, () -> {
+    private final KeybindSetting keybindSetting = new KeybindSetting("Keybind", new Keybind(InputConstants.KEY_6, false, () -> {
         ChatUtils.chat("woah that keybind did something");
         return false;
     }));
@@ -38,7 +37,12 @@ public class Example extends Module {
     private final DefaultGroupSetting groupSetting = new DefaultGroupSetting("Group 2", this);
     private final BooleanSetting booleanSetting2 = new BooleanSetting("Boolean 2", false);
 
-    private final DragSetting dragSetting = new DragSetting("A Gui Element", new Vector2d(10, 10), new Vector2d(50, 15));
+    private final HudSetting dragSetting = new HudSetting("A Gui Element", new Vector2f(10, 10)) {
+        @Override protected @NotNull Vector2f render(GuiGraphicsExtractor gfx, boolean example) {
+            if (example) dims(text(gfx, "example!", 0, 0, Color.WHITE));
+            return dims(text(gfx, "hello", 0, 0, Color.WHITE));
+        }
+    };
 
     public Example() {
         groupSetting.add(booleanSetting2);
@@ -59,15 +63,5 @@ public class Example extends Module {
     @Override
     public void reset() {
 
-    }
-
-    @SubscribeEvent
-    public void onRender2D(Render2DEvent event) {
-        // translates and scales the content
-        this.dragSetting.renderScaled(event.getGfx(),
-                () -> NVGUtils.drawText("hello", 0, 0, 25f, Color.WHITE, NVGUtils.getFont(NVGUtils.JOSEFIN)),
-                60, // idk what the real dims should be
-                30
-        );
     }
 }
