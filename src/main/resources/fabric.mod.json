@@ -10,7 +10,7 @@
   "icon": "assets/exampleaddon/icon.png",
   "environment": "client",
   "entrypoints": {
-    "rsm": [
+    "client": [
       "com.example.ExampleAddon"
     ]
   },
@@ -18,9 +18,9 @@
     "exampleaddon.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.17.3",
-    "minecraft": "~26.1",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
     "java": ">=25",
-    "rsm": ">=1.2.1"
+    "rsm": ">=1.3.1"
   }
 }

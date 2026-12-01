@@ -4,6 +4,8 @@ import com.example.command.impl.ExampleCommand;
 import com.example.manager.impl.ExampleRegisteredClass;
 import com.example.module.impl.Example;
 import com.ricedotwho.rsm.addon.Addon;
+import com.ricedotwho.rsm.addon.AddonLoader;
+import com.ricedotwho.rsm.addon.InitAddon;
 import com.ricedotwho.rsm.command.Command;
 import com.ricedotwho.rsm.utils.ChatUtils;
 import lombok.Getter;
@@ -12,11 +14,9 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 
-public class ExampleAddon implements Addon {
+public class ExampleAddon implements InitAddon {
     @Getter
     private static final Logger logger = LogManager.getLogger("exampleaddon");
-
-    // If using mixins see the mixins branch
 
     @Override
     public void onInitialize() {
@@ -41,5 +41,10 @@ public class ExampleAddon implements Addon {
     @Override
     public List<Class<? extends Command>> getCommands() {
         return List.of(ExampleCommand.class);
+    }
+
+    @Override
+    public void onInitializeClient() {
+        AddonLoader.mixinAddon(this);
     }
 }

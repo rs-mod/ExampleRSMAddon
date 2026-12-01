@@ -62,6 +62,6 @@ public class Example extends Module {
 
     @Override
     public void reset() {
-
+        // Reset something on module disable
     }
 }
