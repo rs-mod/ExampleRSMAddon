@@ -39,7 +39,7 @@ public class Example extends Module {
 
     private final HudSetting dragSetting = new HudSetting("A Gui Element", new Vector2f(10, 10)) {
         @Override protected @NotNull Vector2f render(GuiGraphicsExtractor gfx, boolean example) {
-            if (example) dims(text(gfx, "example!", 0, 0, Color.WHITE));
+            if (example) return dims(text(gfx, "example!", 0, 0, Color.WHITE));
             return dims(text(gfx, "hello", 0, 0, Color.WHITE));
         }
     };
@@ -62,6 +62,6 @@ public class Example extends Module {
 
     @Override
     public void reset() {
-
+        // Reset something on module disable
     }
 }

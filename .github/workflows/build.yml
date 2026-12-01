@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ 21 ]
+        java: [ 25 ]
 
     steps:
       - name: checkout repository
@@ -37,8 +37,10 @@ jobs:
       - name: build
         run: ./gradlew build
 
-      - name: capture build artifacts
-        uses: actions/upload-artifact@v4
+      - name: upload release jar
+        uses: actions/upload-artifact@v7.0.1
         with:
-          name: Artifacts
-          path: build/libs/
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          archive: false
